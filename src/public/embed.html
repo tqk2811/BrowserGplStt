@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nhận dạng giọng nói trong trình duyệt</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="app.css">
+    <script type="module" src="embed.js"></script>
+</head>
+<body class="embed">
+    <main>
+        <p class="embed-state"><strong id="modelName">Chưa chọn model</strong> <span id="state" role="status">Đang chuẩn bị…</span></p>
+        <progress id="progress" hidden></progress>
+        <p id="lastText" class="embed-text" aria-live="off"></p>
+        <p id="numbers" class="muted"></p>
+    </main>
+    <footer class="muted">
+        BrowserGplStt, <a href="vendor/tinyasr/LICENSE" target="_blank" rel="noopener">GPL-3.0-or-later</a>.
+        Âm thanh chỉ được xử lý trong trình duyệt này. <span id="source"></span>
+    </footer>
+</body>
+</html>

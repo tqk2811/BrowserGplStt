@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang nhúng thử</title>
+    <link rel="icon" href="data:,">
+    <style>
+        :root { color-scheme: light dark; }
+        body { font: 16px/1.5 system-ui, sans-serif; max-width: 50rem; margin: 0 auto; padding: 1rem; }
+        .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0; }
+        button, select, input { font: inherit; max-width: 100%; }
+        iframe { width: 100%; height: 13rem; border: 1px solid #8888; border-radius: .5rem; }
+        #partial { opacity: .65; }
+    </style>
+    <script type="module" src="demo.js"></script>
+</head>
+<body>
+    <h1>Trang nhúng thử</h1>
+    <p>Trang này ở một nguồn khác và chỉ nói chuyện với khung bên dưới bằng giao thức nhúng.</p>
+    <div class="row">
+        <label>Model <select id="model"></select></label>
+        <label>Tệp âm thanh <input id="file" type="file" accept="audio/*,video/*"></label>
+    </div>
+    <div class="row">
+        <button id="microphone" disabled>Dùng micro</button>
+        <button id="sendFile" disabled>Gửi tệp</button>
+        <button id="stop" disabled>Dừng</button>
+        <span id="state" role="status">Đang chờ khung…</span>
+    </div>
+    <iframe id="frame" title="Nhận dạng giọng nói" allow="cross-origin-isolated"></iframe>
+    <h2>Chữ nhận về</h2>
+    <p><span id="final"></span> <span id="partial"></span></p>
+    <p id="numbers"></p>
+</body>
+</html>

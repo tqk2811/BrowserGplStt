@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Thử nhận dạng giọng nói trong trình duyệt</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="app.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Thử nhận dạng giọng nói trong trình duyệt</h1>
+        <p class="muted">Model chạy ngay trên máy của bạn. Âm thanh không được gửi đi đâu.</p>
+    </header>
+    <main class="layout">
+        <section class="panel controls" aria-label="Thiết lập">
+            <div class="field">
+                <label for="model">Model</label>
+                <select id="model"></select>
+                <p id="modelNote" class="muted"></p>
+            </div>
+            <p class="muted">Ngôn ngữ: tiếng Việt</p>
+            <div class="load-row">
+                <button id="load" type="button" disabled>Tải model</button>
+                <progress id="progress" hidden aria-label="Tiến độ tải model"></progress>
+                <span id="progressText" class="muted"></span>
+            </div>
+
+            <fieldset>
+                <legend>Nguồn âm thanh</legend>
+                <label class="choice"><input type="radio" name="source" value="mic" checked> Micro</label>
+                <label class="choice"><input type="radio" name="source" value="file"> Tệp âm thanh</label>
+                <div id="micOptions">
+                    <div class="field">
+                        <label for="device">Thiết bị</label>
+                        <select id="device"><option value="">Micro mặc định</option></select>
+                    </div>
+                    <label class="choice"><input id="echo" type="checkbox"> Khử tiếng vọng và tiếng ồn</label>
+                </div>
+                <div id="fileOptions" hidden>
+                    <div class="field">
+                        <label for="file">Tệp</label>
+                        <input id="file" type="file" accept="audio/*,video/*">
+                    </div>
+                    <label class="choice"><input type="radio" name="pace" value="realtime" checked> Chạy như đang nói thật</label>
+                    <label class="choice"><input type="radio" name="pace" value="fast"> Chạy nhanh nhất có thể</label>
+                </div>
+            </fieldset>
+
+            <div class="buttons">
+                <button id="start" type="button" class="primary" disabled>Bắt đầu</button>
+                <button id="stop" type="button" disabled>Dừng</button>
+            </div>
+            <p id="status" role="status"></p>
+            <p id="error" class="notice bad" role="alert" hidden></p>
+        </section>
+
+        <section class="panel output" aria-label="Kết quả">
+            <p id="lagWarning" class="notice warn" role="alert" hidden></p>
+            <div id="transcript" class="transcript" tabindex="0" aria-label="Chữ nhận dạng được"><p id="empty" class="muted">Chữ nhận dạng được sẽ hiện ở đây.</p><span id="finals"></span><span id="partial"></span></div>
+            <div class="buttons">
+                <button id="exportText" type="button" disabled>Lưu chữ (.txt)</button>
+                <button id="exportJson" type="button" disabled>Lưu kết quả (.json)</button>
+                <button id="exportWav" type="button" disabled>Lưu âm thanh (.wav)</button>
+            </div>
+            <dl class="metrics">
+                <div><dt>Thời gian nạp model</dt><dd id="metricLoad">–</dd></div>
+                <div><dt>Âm thanh đã nhận</dt><dd id="metricAudio">–</dd></div>
+                <div><dt>Tốc độ xử lý (RTF)</dt><dd id="metricRtf">–</dd></div>
+                <div><dt>Đang trễ</dt><dd id="metricLag">–</dd></div>
+                <div><dt>Có chữ đầu tiên sau</dt><dd id="metricFirst">–</dd></div>
+                <div><dt>Chạy bằng</dt><dd id="metricBackend">–</dd></div>
+            </dl>
+            <p class="muted">RTF là thời gian xử lý chia cho thời lượng âm thanh. Dưới 1 là kịp, càng nhỏ càng nhanh.</p>
+            <details id="referenceBox">
+                <summary>So với văn bản đúng</summary>
+                <div class="field">
+                    <label for="reference">Dán văn bản đúng vào đây để tính tỉ lệ từ sai (WER)</label>
+                    <textarea id="reference" rows="4"></textarea>
+                </div>
+                <p id="wer" role="status"></p>
+            </details>
+        </section>
+    </main>
+    <footer class="muted">
+        <p>
+            BrowserGplStt, phần mềm tự do theo giấy phép
+            <a href="vendor/tinyasr/LICENSE" target="_blank" rel="noopener">GPL-3.0-or-later</a>.
+            <span id="source"></span>
+        </p>
+        <details>
+            <summary>Giấy phép của bên thứ ba</summary>
+            <ul id="licenses">
+                <li><a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">TinyASR</a> (chương trình và model): GPL-3.0-or-later, kèm <a href="vendor/tinyasr/LICENSE-EXCEPTION.md" target="_blank" rel="noopener">quyền bổ sung cho kho ứng dụng</a></li>
+                <li><a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD</a>: MIT</li>
+                <li><a href="https://github.com/microsoft/onnxruntime" target="_blank" rel="noopener">ONNX Runtime Web</a>: MIT</li>
+                <li><a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noopener">Transformers.js</a>: Apache-2.0</li>
+                <li><a href="https://github.com/moonshine-ai/moonshine" target="_blank" rel="noopener">Moonshine</a> (thư viện chạy): MIT</li>
+            </ul>
+        </details>
+    </footer>
+</body>
+</html>
