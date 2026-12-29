@@ -90,7 +90,7 @@ public static class PinnedCertificate
     }
 }
 '@
-[PinnedCertificate]::Use(([string]$config.certThumbprint) -replace '\s', '')
+[PinnedCertificate]::Use((([string]$config.certThumbprint) -replace '\s', ''))
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 if ($ForgetPassword -and (Test-Path $passwordFile)) { Remove-Item -LiteralPath $passwordFile -WhatIf:$false }
