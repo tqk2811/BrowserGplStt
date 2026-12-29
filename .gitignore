@@ -3,3 +3,5 @@ src/public/vendor/
 src/public/models/
 src/tests/samples/
 src/tests/results/
+src/dist*/
+deploy.local.*

@@ -1,0 +1,9 @@
+{
+  "server": "iis.example.com",
+  "certThumbprint": "SHA-1 thumbprint of the certificate on port 8172, only needed when Windows does not trust it",
+  "user": "deploy-user",
+  "site": "BrowserGplStt",
+  "url": "https://stt.example.com",
+  "allowedParentOrigins": ["https://app.example.com"],
+  "models": ["tinyasr-vi"]
+}
