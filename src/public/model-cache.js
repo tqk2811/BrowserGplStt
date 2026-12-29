@@ -39,7 +39,8 @@ export async function cachedFetch(input, init = {}) {
     if (kept) {
         return method === "HEAD" ? new Response(null, { headers: kept.headers }) : kept;
     }
-    const response = await fetch(input, init);
+    // With the hash in the address, a proxy or CDN on the way cannot answer with an older file either.
+    const response = await fetch(key, init);
     if (method === "GET" && response.status === 200) {
         store(cache, key, response.clone()).catch((error) => console.warn("The model could not be kept:", error));
     }
