@@ -50,7 +50,7 @@ Chrome 159); a browser without it runs the engines on one thread.
    `-LikeSite <name>` copies the bindings and certificate of another site. It needs Web Deploy with its service (WMSVC).
 2. Copy `src/deploy.example.json` to `src/deploy.local.json` and fill it in. Files named `deploy.local.*` are not in git.
 3. `src/scripts/deploy.ps1` (Windows PowerShell 5.1; `-WhatIf` for a dry run) checks the chosen models, downloads what is
-   missing, builds `src/dist` with its `web.config`, and sends what has changed. The models are served by your own site.
+   missing, asks once for the Web Deploy password (kept encrypted, in the format of Visual Studio's `.pubxml.user`), builds `src/dist` with its `web.config`, and sends what has changed. The models are served by your own site.
 
 `node scripts/build-site.mjs` only builds the folder. Without `models` in the configuration it takes all but the largest.
 
