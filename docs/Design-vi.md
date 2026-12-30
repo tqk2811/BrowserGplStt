@@ -55,15 +55,8 @@ Thời gian tính bằng giây từ đầu phiên. Lỗi thì ném Error, worker
 - Model chỉ tải khi trang gọi `load`. HTML, JS và thư viện dùng cache HTTP kiểu hỏi lại (`no-cache` + ETag).
 - Trình duyệt tách cache theo trang nhúng, nên mỗi trang nhúng tải model một lần.
 
-## Giao thức nhúng (phiên bản 1)
+## Giao thức nhúng
 
-Trang nhúng mở `embed.html?model=<id>` trong iframe.
-
-1. Iframe gửi parent `{ protocol: "browser-gpl-stt", version: 1, type: "hello", models }` khi sẵn sàng.
-2. Parent gửi `{ protocol: "browser-gpl-stt", version: 1, type: "start", model, language, sampleRate: 16000 }`
-   kèm transfer `[audioPort, textPort]`, `targetOrigin` ghi rõ.
-3. Parent gửi Float32Array vào audioPort; iframe trả `progress/ready/partial/final/stats/finished/error` qua textPort.
-4. Parent gửi `{type:"finish"}` hoặc `{type:"close"}` vào textPort.
-
-Iframe chỉ nhận tin từ origin nằm trong `allowedParentOrigins` của `config.json`; máy chủ đặt `frame-ancestors` theo
-cùng danh sách. Trễ quá 5 giây thì bên gửi nên ngừng gửi; iframe báo `lagSec` để bên gửi quyết định.
+Hợp đồng với trang ngoài nằm ở [EmbedProtocol.md](EmbedProtocol.md): thứ tự tin nhắn, từng trường, origin được phép, đánh số
+phiên bản. Tin nhắn worker ở trên là chuyện nội bộ; `toPublicMessage` trong `embed-protocol.js` chỉ cho ra ngoài đúng các
+trường có trong hợp đồng. Thêm trường cho trang ngoài thì sửa cả hai nơi, test so chúng với nhau.

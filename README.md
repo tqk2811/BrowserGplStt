@@ -10,8 +10,8 @@ Other pages can embed the lab in an iframe and stream audio to it.
 ## License
 
 GPL-3.0-or-later, see [LICENSE](LICENSE). The project distributes [TinyASR](https://github.com/dkaraush/tinyasr),
-whose code and models are under that license. The other models and libraries keep their own licenses, which the model
-list and the footer of the page show. Whoever hosts the page passes these files on, so set `sourceUrl` in
+whose code and models are under that license. The other models and libraries keep their own licenses, listed
+with their sources in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); the page shows them too. Whoever hosts the page passes these files on, so set `sourceUrl` in
 `src/public/config.json` to where the source of your copy can be had.
 
 ## Run it
@@ -34,7 +34,7 @@ them the engines run on one thread, and models that need isolation cannot be cho
 
 Add the origin of your page to `allowedParentOrigins` in `src/public/config.json`, and put
 `<iframe src="https://lab.example/embed.html">` on the page. The messages are described in
-[docs/Design-vi.md](docs/Design-vi.md) (Vietnamese), and [src/embed-demo/demo.js](src/embed-demo/demo.js) is a complete
+[docs/EmbedProtocol.md](docs/EmbedProtocol.md), and [src/embed-demo/demo.js](src/embed-demo/demo.js) is a complete
 parent page. To see it work:
 
 ```sh

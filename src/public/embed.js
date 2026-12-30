@@ -1,5 +1,5 @@
 import { detectCapabilities } from "./capabilities.js";
-import { createHello, findStartProblem, isAllowedOrigin, readStartRequest } from "./embed-protocol.js";
+import { createHello, findStartProblem, isAllowedOrigin, readStartRequest, toPublicMessage } from "./embed-protocol.js";
 import { MODELS, findModel } from "./models.js";
 import { showSourceLink } from "./source-link.js";
 
@@ -82,7 +82,10 @@ function start(request) {
     const session = { worker, textPort };
     current = session;
     const relay = (message) => {
-        textPort.postMessage(message);
+        const publicMessage = toPublicMessage(message);
+        if (publicMessage) {
+            textPort.postMessage(publicMessage);
+        }
         show(message);
     };
     worker.onmessage = ({ data }) => relay(data);
